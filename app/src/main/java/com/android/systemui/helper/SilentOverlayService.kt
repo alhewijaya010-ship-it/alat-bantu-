@@ -3,6 +3,7 @@ package com.android.systemui.helper
 import android.app.Service
 import android.content.Intent
 import android.graphics.*
+import android.graphics.drawable.GradientDrawable
 import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
 import android.media.ImageReader
@@ -127,12 +128,14 @@ class SilentOverlayService : Service() {
 
     private fun startCapture() {
         val mpm = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
-        mediaProjection = mpm.getMediaProjection(resultCode, resultData)
-        val m = resources.displayMetrics
-        imageReader = ImageReader.newInstance(m.widthPixels, m.heightPixels, PixelFormat.RGBA_8888, 2)
-        mediaProjection?.createVirtualDisplay("Cap", m.widthPixels, m.heightPixels, m.densityDpi,
-            DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, imageReader?.surface, null, null)
-        Handler(Looper.getMainLooper()).postDelayed({ processFrame(m.widthPixels, m.heightPixels) }, 50)
+        if (resultData != null) {
+            mediaProjection = mpm.getMediaProjection(resultCode, resultData!!)
+            val m = resources.displayMetrics
+            imageReader = ImageReader.newInstance(m.widthPixels, m.heightPixels, PixelFormat.RGBA_8888, 2)
+            mediaProjection?.createVirtualDisplay("Cap", m.widthPixels, m.heightPixels, m.densityDpi,
+                DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR, imageReader?.surface, null, null)
+            Handler(Looper.getMainLooper()).postDelayed({ processFrame(m.widthPixels, m.heightPixels) }, 50)
+        }
     }
 
     private fun processFrame(w: Int, h: Int) {
@@ -179,4 +182,4 @@ class SilentOverlayService : Service() {
         mediaProjection?.stop()
     }
     override fun onBind(intent: Intent?): IBinder? = null
-}          
+}
