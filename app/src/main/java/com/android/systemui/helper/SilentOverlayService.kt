@@ -179,4 +179,4 @@ class SilentOverlayService : Service() {
         mediaProjection?.stop()
     }
     override fun onBind(intent: Intent?): IBinder? = null
-}
+}          
