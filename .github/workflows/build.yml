@@ -1,4 +1,4 @@
-name: Build APK
+Build APK
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -21,3 +21,4 @@ jobs:
         with:
           name: SystemHelper-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+          
